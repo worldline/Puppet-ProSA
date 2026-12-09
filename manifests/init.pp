@@ -47,6 +47,11 @@
 #   This parameter corresponds to the `LimitNOFILE` directive in the systemd service unit file.<br />
 #   Apply the default system limit when set to `undef`.
 #
+# @param service_timezone
+#   Sets the `TZ` environment variable of the ProSA service, used by adaptors to convert local dates.<br />
+#   Accepts a timezone name (`Europe/Paris`) or a POSIX TZ string (`CET-1CEST-2,M3.5.0/02:00:00,M10.5.0/03:00:00`).<br />
+#   Apply the system timezone when set to `undef`.
+#
 # @param config_auto_reload
 #   Determines whether ProSA reloads its processor configuration files by itself.<br />
 #   When `true`, changes of processor and adaptor configuration files (see `prosa::proc`) don't restart the ProSA service.
@@ -134,6 +139,7 @@ class prosa (
   Boolean $service_manage                                         = true,
   Variant[Stdlib::Ensure::Service, Boolean] $service_ensure       = 'running',
   Optional[Integer] $service_limit_nofile                         = undef,
+  Optional[Pattern[/\A[^\s"\\%]+\z/]] $service_timezone           = undef,
   Boolean $config_auto_reload                                     = false,
   Boolean $manage_user                                            = true,
   Boolean $manage_group                                           = true,
@@ -240,6 +246,7 @@ class prosa (
     service_ensure       => $service_ensure,
     service_manage       => $service_manage,
     service_limit_nofile => $service_limit_nofile,
+    service_timezone     => $service_timezone,
     config_auto_reload   => $config_auto_reload,
   }
 }

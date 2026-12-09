@@ -13,6 +13,7 @@ class prosa::service (
   Variant[Boolean, String] $service_ensure = 'running',
   Boolean $service_manage                  = true,
   Optional[Integer] $service_limit_nofile  = undef,
+  Optional[String[1]] $service_timezone    = undef,
   Boolean $config_auto_reload              = false,
 ) {
   # The base class must be included first because parameter defaults depend on it
@@ -44,6 +45,7 @@ class prosa::service (
             'bin_path'           => $service_binary,
             'conf_path'          => $app_conf,
             'limit_nofile'       => $service_limit_nofile,
+            'timezone'           => $service_timezone,
             'config_auto_reload' => $config_auto_reload,
         }),
         replace => true,

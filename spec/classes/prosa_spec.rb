@@ -20,6 +20,23 @@ describe 'prosa' do
           .with_content(%r{^After=network-online\.target$})
           .with_content(%r{^Restart=on-failure$})
           .with_content(%r{^RestartSec=5$})
+          .without_content(%r{^Environment="TZ=})
+      end
+
+      context 'with service_timezone' do
+        let(:params) { { service_timezone: 'CET-1CEST-2,M3.5.0/02:00:00,M10.5.0/03:00:00' } }
+
+        it do
+          is_expected.to contain_file('/etc/systemd/system/prosa.service')
+            .with_content(%r{^Environment="TZ=CET-1CEST-2,M3\.5\.0/02:00:00,M10\.5\.0/03:00:00"$})
+            .that_notifies('Service[prosa]')
+        end
+      end
+
+      context 'with an invalid service_timezone' do
+        let(:params) { { service_timezone: "Europe/Paris\nUser=root" } }
+
+        it { is_expected.to compile.and_raise_error(%r{service_timezone}) }
       end
 
       context 'with config_auto_reload enabled' do

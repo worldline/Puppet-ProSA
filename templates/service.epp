@@ -4,6 +4,7 @@
       Stdlib::Absolutepath $bin_path = '/usr/local/bin/prosa',
       Stdlib::Absolutepath $conf_path = '/etc/prosa',
       Optional[Integer]    $limit_nofile = undef,
+      Optional[String[1]]  $timezone = undef,
       Boolean              $config_auto_reload = false,
 | -%>
 # Managed by Puppet. Changing config_auto_reload restarts ProSA.
@@ -23,6 +24,9 @@ Restart=on-failure
 RestartSec=5
 <% if $limit_nofile { -%>
 LimitNOFILE=<%= $limit_nofile %>
+<% } -%>
+<% if $timezone { -%>
+Environment="TZ=<%= $timezone %>"
 <% } -%>
 
 [Install]
