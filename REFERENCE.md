@@ -96,6 +96,7 @@ The following parameters are available in the `prosa` class:
 * [`service_manage`](#-prosa--service_manage)
 * [`service_ensure`](#-prosa--service_ensure)
 * [`service_limit_nofile`](#-prosa--service_limit_nofile)
+* [`service_timezone`](#-prosa--service_timezone)
 * [`config_auto_reload`](#-prosa--config_auto_reload)
 * [`manage_user`](#-prosa--manage_user)
 * [`manage_group`](#-prosa--manage_group)
@@ -198,6 +199,16 @@ Data type: `Optional[Integer]`
 Sets the limit on the number of open file descriptors for the ProSA service.<br />
 This parameter corresponds to the `LimitNOFILE` directive in the systemd service unit file.<br />
 Apply the default system limit when set to `undef`.
+
+Default value: `undef`
+
+##### <a name="-prosa--service_timezone"></a>`service_timezone`
+
+Data type: `Optional[Pattern[/\A[^\s"\\%]+\z/]]`
+
+Sets the `TZ` environment variable of the ProSA service, used by adaptors to convert local dates.<br />
+Accepts a timezone name (`Europe/Paris`) or a POSIX TZ string (`CET-1CEST-2,M3.5.0/02:00:00,M10.5.0/03:00:00`).<br />
+Apply the system timezone when set to `undef`.
 
 Default value: `undef`
 

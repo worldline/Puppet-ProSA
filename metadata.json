@@ -1,6 +1,6 @@
 {
   "name": "worldline-prosa",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "author": "Worldline",
   "summary": "Installs, configures, and manages ProSA.",
   "license": "LGPL-3.0",
@@ -42,7 +42,7 @@
   "requirements": [
     {
       "name": "puppet",
-      "version_requirement": ">= 7.24 < 9.0.0"
+      "version_requirement": ">= 8.0.0 < 9.0.0"
     }
   ],
   "tags": [
@@ -51,7 +51,7 @@
     "transactional",
     "payments"
   ],
-  "pdk-version": "3.4.0",
+  "pdk-version": "4.0.1",
   "template-url": "https://github.com/puppetlabs/pdk-templates#3.4.0.3",
   "template-ref": "tags/3.4.0.3-0-g8fb22fc"
 }
